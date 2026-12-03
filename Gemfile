@@ -35,12 +35,12 @@ source 'https://rubygems.org' do
   gem 'pg', '~> 1.7.0'
 
   # Rack
-  gem 'rack', '~> 3.2.8'
+  gem 'rack', '~> 3.2.9'
   # Rack Session
   gem 'rack-session', '~> 2.1.1'
 
   # Webserver
-  gem 'puma', '~> 8.0', groups: %i[ development production ]
+  gem 'puma', '~> 8.1', groups: %i[ development production ]
 
   # Email previews
   gem 'rails_email_preview'
@@ -77,7 +77,7 @@ source 'https://rubygems.org' do
 
     # Tools for working with translation strings
     # gem 'i18n-debug'
-    gem 'i18n-tasks', '~> 1.1.2'
+    gem 'i18n-tasks', '~> 1.2.1'
   end
 
   group :development do
