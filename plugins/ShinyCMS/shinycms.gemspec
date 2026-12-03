@@ -36,9 +36,9 @@ Gem::Specification.new do |spec|
 
   spec.files = Dir[ '{app,config,db,lib}/**/*', 'LICENSE', 'Rakefile', 'README.md' ]
 
-  spec.add_dependency 'rails', '>= 8.0.2', '< 8.2'
+  spec.add_dependency 'rails', '>= 8.1.4.1', '< 8.2'
 
-  spec.add_dependency 'pg', '>= 1.2.3', '< 1.7.0'
+  spec.add_dependency 'pg', '>= 1.2.3', '< 1.8.0'
 
   # Immutable data structures
   spec.add_dependency 'persistent-dmnd'
@@ -73,7 +73,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'action_text-trix', '>= 2.1.16'
 
   # We use Sidekiq as the backend for ActiveJob (to queue email sends)
-  spec.add_dependency 'sidekiq', '>= 6.5.10', '< 8.1.0'
+  spec.add_dependency 'sidekiq', '>= 6.5.10', '< 8.2.0'
   spec.add_dependency 'sidekiq-status'
 
   # Soft delete
@@ -94,7 +94,7 @@ Gem::Specification.new do |spec|
   # Image storage on S3
   spec.add_dependency 'aws-sdk-s3'
   # Image processing (resizing, etc)
-  spec.add_dependency 'image_processing', '~> 1.12'
+  spec.add_dependency 'image_processing', '>= 1.12', '< 3.0'
   spec.add_dependency 'mini_magick'
 
   # Spambot protection

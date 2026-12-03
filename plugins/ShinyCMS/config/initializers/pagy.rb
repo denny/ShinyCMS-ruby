@@ -13,9 +13,9 @@
 # See https://ddnexus.github.io/pagy/toolbox/configuration/options/ for details.
 # Examples:
 #
-# Pagy::OPTIONS[:limit]   = 10     # Limit the items per page
-Pagy::OPTIONS[:max_limit] = 100    # The client is allowed to request a limit up to 100
-# Pagy::OPTIONS[:jsonapi] = true   # Use JSON:API compliant URLs
+# Pagy::OPTIONS[:limit]      = 10    # Limit the items per page
+Pagy::OPTIONS[:client_limit] = 100   # The client is allowed to request a limit up to 100
+# Pagy::OPTIONS[:jsonapi]    = true  # Use JSON:API compliant URLs
 
 Pagy::OPTIONS[ :size  ] = 10
 Pagy::OPTIONS[ :items ] = 10
@@ -57,14 +57,3 @@ require Pagy::ROOT.join( 'apps/enable_rails_page_segment.rb' )
 # See https://ddnexus.github.io/pagy/toolbox/paginators/calendar#localization for details.
 #
 # Pagy::Calendar.localize_with_rails_i18n_gem(*your_locales)
-
-class Pagy
-  # Override Pagy URL construction to fix URLs with empty anchor fragments
-  module LinkableOverride
-    def compose_url( absolute, _path, params, fragment )
-      params[:anchor]    = fragment if fragment && fragment != '' # This fixes scruffy output from Pagy
-      params[:only_path] = !absolute
-      @context.url_for( params )
-    end
-  end
-end

@@ -14,7 +14,7 @@ ruby file: '.ruby-version'
 source 'https://rubygems.org'
 source 'https://rubygems.org' do
   # Rails 8.1
-  gem 'rails', '~> 8.1.2'
+  gem 'rails', '~> 8.1.4.1'
 
   # Load ENV from .env(.*) files
   gem 'dotenv-rails', require: 'dotenv/load'
@@ -32,15 +32,15 @@ source 'https://rubygems.org' do
   end
 
   # Postgres
-  gem 'pg', '~> 1.6.2'
+  gem 'pg', '~> 1.7.0'
 
   # Rack
-  gem 'rack', '~> 3.2.6'
+  gem 'rack', '~> 3.2.9'
   # Rack Session
   gem 'rack-session', '~> 2.1.1'
 
   # Webserver
-  gem 'puma', '~> 7.1', groups: %i[ development production ]
+  gem 'puma', '~> 8.1', groups: %i[ development production ]
 
   # Email previews
   gem 'rails_email_preview'
@@ -53,7 +53,7 @@ source 'https://rubygems.org' do
   # Charts and dashboards
   gem 'blazer'
   # Charts
-  gem 'chartkick', '~> 5.2.1'
+  gem 'chartkick', '~> 5.3.0'
 
   # Stripe
   # gem 'stripe'
@@ -77,7 +77,7 @@ source 'https://rubygems.org' do
 
     # Tools for working with translation strings
     # gem 'i18n-debug'
-    gem 'i18n-tasks', '~> 1.1.2'
+    gem 'i18n-tasks', '~> 1.2.1'
   end
 
   group :development do
@@ -88,7 +88,7 @@ source 'https://rubygems.org' do
     gem 'letter_opener_web', '~> 3.0'
 
     # Reload dev server when files change
-    gem 'listen', '~> 3.9'
+    gem 'listen', '~> 3.10'
 
     # Linting: general
     gem 'rubocop', require: false
