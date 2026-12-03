@@ -86,13 +86,12 @@ module ShinyShop
     end
 
     def strong_params
-      # rubocop:disable Layout/LineLength
+      # rubocop:disable-next Layout/LineLength
       params.expect(
         product: [
           :internal_name, :public_name, :slug, :description, :section_id, :template_id, :position, :show_on_site, :active, :price, { elements_attributes: {} }
         ]
       )
-      # rubocop:enable Layout/LineLength
     end
   end
 end
