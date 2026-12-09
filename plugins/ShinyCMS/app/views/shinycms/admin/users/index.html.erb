@@ -7,7 +7,7 @@
         Username
       </th>
       <th>
-        Email
+        <%= link_to 'Email', "#{request.path}?#{ { sort_by: :email, direction: :asc }.to_query }" %>
       </th>
       <th>
         Admin

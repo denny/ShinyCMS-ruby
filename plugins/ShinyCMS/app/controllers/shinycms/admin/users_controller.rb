@@ -19,7 +19,10 @@ module ShinyCMS
 
       users = ShinyCMS.plugins.loaded?( :ShinyProfiles ) ? User.with_profiles : User
 
-      @pagy, @users = pagy( users.order( :username ) )
+      sort_by   = :username
+      direction = :asc
+
+      @pagy, @users = pagy( users.order( sort_by => direction ) )
 
       authorize @users if @users.present?
     end
