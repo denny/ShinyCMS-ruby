@@ -53,5 +53,10 @@ module ShinyCMS
         category:   capability_category
       }
     end
+
+    def sortable_link_to( label, sort_by )
+      direction = [ 'asc', 'desc' ].without( params[ :direction ] ).first
+      link_to label, "#{request.path}?#{ { sort_by: sort_by, direction: direction }.to_query }"
+    end
   end
 end
