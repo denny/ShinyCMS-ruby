@@ -1,0 +1,114 @@
+# ShinySEO plugin for ShinyCMS ~ https://shinycms.org
+#
+# Copyright 2009-2026 Denny de la Haye ~ https://denny.me
+#
+# ShinyCMS is free software; you can redistribute it and/or modify it under the terms of the GPL (version 2 or later)
+
+# Portuguese locale strings for ShinyCMS features provided by the ShinySEO plugin
+
+
+en:
+  shinycms:
+    feature_flags:
+      shop: Loja
+    models:
+      names:
+        shiny_shop_template: modelo
+
+    capability:
+      category:
+        products: Produtos da loja
+        product_sections: Secções da loja
+        product_templates: Modelos dos produtos da loja
+
+  shiny_shop:
+    products:
+      template_file_missing: 'Incapaz de mostrar produto; o ficheiro do modelo está ausente.'
+      index:
+        title: Produtos
+
+    mailers:
+      shop_mailer:
+        confirmation:
+          subject: 'Obrigado!'
+
+    admin:
+      shiny_shop:
+        index:
+          title: Loja
+      products:
+        breadcrumb: Loja
+        menu: Loja
+        index:
+          title: Listar produtos
+          archive: Arquivar
+          revive: Restora
+        new:
+          title: Adicionar produto
+        create:
+          title: Adicionar produto
+          success: Produto adicionado
+          failure: Não foi possível adicional produto
+        edit:
+          title: Editar produto
+        update:
+          title: Editar produto
+          success: Produto editado com sucesso
+          failure: Não foi possível editar o produto
+        revive:
+          success: Producto restaurado
+        archive:
+          success: Produto arquivado
+
+      sections:
+        breadcrumb: Loja
+        new:
+          title: Adicionar nova secção
+        edit:
+          title: Editar secção
+        create:
+          title: Adicionar nova secção
+          success: Nova secção adicionada
+          failure: Falhou a tentativa de adição de secção
+        update:
+          title: Editar secção
+          success: Os detalhes da secção foram atualizados
+          failure: Falhou a tentativa de atualizar os detalhes da secção
+        destroy:
+          success: Secção foi apagada
+          failure: Falhou a tentativa de dividir a pagina em secções
+
+      templates:
+        breadcrumb: Loja
+        index:
+          title: Listar modelos
+          search: Procurar modelos
+        search:
+          title: Listar modelos
+        new:
+          title: Adicionar modelo
+        create:
+          title: Adicionar modelo
+          success: Modelo adicionado
+          failure: Não foi possível adicionar modelo
+        edit:
+          title: Editar modelo
+          new_element_name: Novo nome de elemento
+          new_element_content: Conteúdo padrão
+        update:
+          title: Editar modelo
+          success: Modelo atualizado
+          failure: Não foi possível atualizar modelo
+        destroy:
+          success: Modelo apagado
+          failure: Falhou a tentativa de apgar o modelo
+        elements:
+          create:
+            success: Novo elemento adicionado
+          destroy:
+            success: Elemento apagado
+
+  models:
+    shiny_shop:
+      template:
+        template_file_must_exist: 'O ficheiro modelo tem de estar em themes/{theme-name}/shiny_shop/products'
