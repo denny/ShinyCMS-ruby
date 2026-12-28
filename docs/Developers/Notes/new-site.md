@@ -44,6 +44,8 @@ git rm -r themes/*
 
 ### 3. Create new theme
 
+> See the [Themes](../../Themes.md) documentation for a full guide to building a theme.
+
 ```bash
 # Pretty much every site will have some 'brochure' pages, and custom header and footer content
 mkdir -p themes/{site-name}/views/shiny_pages/pages
