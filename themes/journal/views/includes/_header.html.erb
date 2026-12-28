@@ -1,0 +1,11 @@
+<header class="site-header">
+  <div class="site-header-inner">
+    <%= link_to site_name, '/', class: 'site-name' %>
+
+    <nav class="site-nav">
+      <%= render partial: 'menu/menu' %>
+    </nav>
+  </div>
+</header>
+
+<%= render partial: 'includes/messages' %>

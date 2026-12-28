@@ -1,0 +1,12 @@
+<%# Also used for each post on the index/month/year pages, via blog/index/_post_header %>
+<header class="post-header">
+  <p class="post-date">
+    <time datetime="<%= post.posted_at.iso8601 %>"><%= display_date( post.posted_at ) %></time>
+  </p>
+  <%= content_tag( controller_name == 'blog' && action_name == 'show' ? :h1 : :h2, class: 'post-title' ) do %>
+    <%= link_to post.title, post.path %>
+  <% end %>
+  <p class="post-author">
+    <%= user_profile_link( post.author ) %>
+  </p>
+</header>

@@ -1,0 +1,294 @@
+// ShinyCMS ~ https://shinycms.org
+//
+// Copyright 2009-2026 Denny de la Haye ~ https://denny.me
+//
+// ShinyCMS is free software; you can redistribute it and/or modify it under the terms of the GPL (version 2 or later)
+
+// Admin area styles for the Journal theme; loaded after shinycms/admin_area, so this only contains overrides
+
+$background:    #fbfcfb;
+$surface:       #eef3f0;
+$text:          #1b2421;
+$muted:         #56645e;
+$line:          #d5dfd9;
+$control-line:  #7d8c85;
+$accent:        #0b6b50;
+$accent-dark:   #084f3b;
+$white:         #fff;
+
+$sidebar:       #16241f;
+$sidebar-open:  #1f322b;
+$sidebar-text:  #d3dfd9;
+$sidebar-mark:  #74d4b2;
+
+$ui-font:       system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+
+// ===== Base =====
+
+body {
+  background:  $background;
+  color:       $text;
+  font-family: $ui-font;
+  font-size:   1rem;
+}
+
+.c-app,
+.c-wrapper,
+.c-body {
+  background: $background;
+}
+
+a {
+  color: $accent;
+}
+
+a:hover {
+  color: $accent-dark;
+}
+
+:focus-visible {
+  outline:        2px solid $accent;
+  outline-offset: 2px;
+}
+
+
+// ===== Sidebar =====
+
+.c-sidebar {
+  background: $sidebar;
+}
+
+.c-sidebar-brand {
+  background:    $background !important;
+  border-bottom: 1px solid $line;
+}
+
+.c-sidebar-nav-link,
+.c-sidebar-nav-dropdown-toggle {
+  color: $sidebar-text !important;
+}
+
+.c-sidebar .c-sidebar-nav-link i,
+.c-sidebar .c-sidebar-nav-dropdown-toggle i {
+  color: inherit;
+}
+
+.c-sidebar-nav-link:hover,
+.c-sidebar .c-sidebar-nav-dropdown-toggle:hover {
+  background: $accent !important;
+  color:      $white !important;
+}
+
+.c-sidebar .c-sidebar-nav-dropdown.c-show {
+  background: $sidebar-open;
+}
+
+.c-sidebar .c-sidebar-nav-link.c-active {
+  background: $sidebar-open;
+  color:      $sidebar-mark !important;
+}
+
+.c-sidebar :focus-visible {
+  outline-color:  $sidebar-mark;
+  outline-offset: -2px;
+}
+
+
+// ===== Header =====
+
+.c-header.c-header-light {
+  background:    $background;
+  border-bottom: 1px solid $line;
+}
+
+.breadcrumbs {
+  font-family: $ui-font;
+  font-size:   1rem;
+}
+
+.breadcrumb {
+  background: none;
+}
+
+.breadcrumbs a,
+.breadcrumbs a:hover {
+  color: $accent;
+}
+
+.breadcrumbs a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumbs .active {
+  color:       $text;
+  font-weight: 600;
+}
+
+.dropdown-item:active,
+.dropdown-menu a:active {
+  background-color: $accent;
+}
+
+
+// ===== Lists =====
+
+main {
+  padding: 1.5rem 2rem;
+}
+
+.table-striped {
+  color: $text;
+
+  th {
+    border-bottom: 2px solid $line;
+    color:         $muted;
+    font-weight:   600;
+  }
+
+  td {
+    border-top:  1px solid $line;
+  }
+
+  tbody tr:nth-of-type(odd) {
+    background: none;
+  }
+
+  tbody tr:hover {
+    background: $surface;
+  }
+
+  .collapse-toggle {
+    color: $accent;
+  }
+
+  .hidden {
+    color: $muted;
+  }
+
+  .actions {
+    white-space: nowrap;
+  }
+
+  .actions a,
+  .actions button {
+    background:    $white;
+    border-color:  $control-line;
+    border-radius: 3px;
+    color:         $accent;
+  }
+
+  .actions a:hover,
+  .actions button:hover {
+    background:   $accent;
+    border-color: $accent;
+    color:        $white;
+  }
+}
+
+.pager,
+.pagination,
+.pager-info {
+  color:     $muted;
+  font-size: 0.9375rem;
+}
+
+.pager .page-link,
+.pagination .page-link {
+  color: $accent;
+}
+
+.pager .active .page-link,
+.pagination .active .page-link {
+  background:   $accent;
+  border-color: $accent;
+  color:        $white;
+}
+
+
+// ===== Forms =====
+
+main label,
+main fieldset legend,
+form .ui-sortable-handle {
+  color: $text;
+}
+
+main input,
+main select,
+main textarea,
+trix-editor {
+  border:        1px solid $control-line;
+  border-radius: 3px;
+  color:         $text;
+}
+
+main input,
+main select {
+  height: 2.25rem;
+}
+
+main input[type='checkbox'],
+main input[type='radio'] {
+  accent-color: $accent;
+  height:       1rem;
+}
+
+main textarea {
+  max-width: 100%;
+  min-width: 0;
+  width:     50rem;
+}
+
+main input[type='text'] {
+  max-width: 100%;
+}
+
+main input[type='submit'],
+main button[type='submit'] {
+  background:   $accent;
+  border-color: $accent;
+  color:        $white;
+  padding:      0.3rem 1rem;
+}
+
+main input[type='submit']:hover,
+main button[type='submit']:hover {
+  background:   $accent-dark;
+  border-color: $accent-dark;
+  color:        $white;
+}
+
+main fieldset {
+  border-color: $line;
+}
+
+
+// ===== Footer =====
+
+.c-footer {
+  background: $background;
+  border-top: 1px solid $line;
+  color:      $muted;
+}
+
+footer a,
+footer a:hover {
+  color: $accent;
+}
+
+
+// ===== Small screens =====
+
+// CoreUI hides the sidebar below this width, but the default admin styles still leave a gap for it
+@media (max-width: 991.98px) {
+  .c-wrapper {
+    margin-left: 0 !important;
+    min-width:   0;
+  }
+
+  main {
+    overflow-x: auto;
+    padding:    1rem;
+  }
+}

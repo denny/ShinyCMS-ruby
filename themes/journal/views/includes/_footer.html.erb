@@ -1,0 +1,21 @@
+<footer class="site-footer">
+  <ul class="account-links">
+    <% if user_signed_in? %>
+    <li><%= user_profile_link %></li>
+    <li><%= link_to t( 'shinycms.user.edit_account' ), shinycms.edit_user_registration_path %></li>
+    <li><%= link_to t( 'shinycms.site_settings.index.title' ), shinycms.site_settings_path %></li>
+    <li><%= button_to t( 'shinycms.user.log_out' ), shinycms.destroy_user_session_path, method: :delete, class: 'link-button' %></li>
+    <% else %>
+    <% if feature_enabled? :user_login %>
+    <li><%= link_to t( 'shinycms.user.log_in' ), shinycms.new_user_session_path %></li>
+    <% end %>
+    <% if feature_enabled? :user_registration %>
+    <li><%= link_to t( 'shinycms.user.register' ), shinycms.new_user_registration_path %></li>
+    <% end %>
+    <% end %>
+  </ul>
+
+  <p>
+    <%= site_name %> &middot; <a href="https://shinycms.org/">ShinyCMS</a>
+  </p>
+</footer>

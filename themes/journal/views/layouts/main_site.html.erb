@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>">
+  <head>
+    <%= render partial: 'includes/head' %>
+  </head>
+
+  <body>
+    <%= render partial: 'includes/header' %>
+
+    <%# Views with a sidebar set @sidebar_position, and close/open the column divs in their right_sidebar_join partial %>
+    <main class="page<%= ' with-sidebar' if @sidebar_position.present? %>">
+      <div class="content">
+        <%= yield %>
+      </div>
+    </main>
+
+    <%= render partial: 'includes/footer' %>
+
+    <% if current_user_can? :view_admin_toolbar %>
+      <%= render partial: 'admin/includes/admin_toolbar' %>
+    <% end %>
+
+    <%= render partial: 'includes/footer_javascript' %>
+  </body>
+</html>

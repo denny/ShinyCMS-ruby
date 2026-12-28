@@ -1,0 +1,15 @@
+<section class="intro">
+  <h1><%= heading %></h1>
+
+  <%= simple_format introduction %>
+</section>
+
+<% if plugin_loaded?( :ShinyBlog ) && feature_enabled?( :blog ) %>
+<% recent_blog_posts( 5 ).each do |post| %>
+<section class="post">
+  <%= render partial: 'blog/show/post_header', locals: { post: post } %>
+
+  <%= sanitize post.teaser( paragraphs: 1 ) %>
+</section>
+<% end %>
+<% end %>

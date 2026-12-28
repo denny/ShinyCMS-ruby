@@ -1,0 +1,507 @@
+// ShinyCMS ~ https://shinycms.org
+//
+// Copyright 2009-2026 Denny de la Haye ~ https://denny.me
+//
+// ShinyCMS is free software; you can redistribute it and/or modify it under the terms of the GPL (version 2 or later)
+
+// Styles for the Journal theme
+
+// Change these to re-colour the theme
+:root {
+  --background:   #fbfcfb;
+  --surface:      #eef3f0;
+  --text:         #1b2421;
+  --muted:        #56645e;
+  --line:         #d5dfd9;
+  --accent:       #0b6b50;
+  --on-accent:    #ffffff;
+  --alert:        #fbe3df;
+  --reading-font: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, serif;
+  --ui-font:      system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #141a18;
+    --surface:    #1e2724;
+    --text:       #e3eae6;
+    --muted:      #9dada6;
+    --line:       #33403b;
+    --accent:     #74d4b2;
+    --on-accent:  #10211b;
+    --alert:      #55241e;
+  }
+}
+
+
+// ===== Base =====
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  background:  var(--background);
+  color:       var(--text);
+  font-family: var(--reading-font);
+  font-size:   1.1875rem;
+  line-height: 1.65;
+  margin:      0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--ui-font);
+  line-height: 1.2;
+  margin:      2em 0 0.5em;
+}
+
+h1 { font-size: 2.25rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.125rem; }
+
+a {
+  color:                 var(--accent);
+  text-underline-offset: 0.15em;
+}
+
+a[onclick] {
+  cursor:          pointer;
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline:        2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+img {
+  height:    auto;
+  max-width: 100%;
+}
+
+pre,
+table {
+  display:    block;
+  overflow-x: auto;
+}
+
+pre {
+  background: var(--surface);
+  font-size:  0.9rem;
+  padding:    1rem;
+}
+
+td,
+th {
+  border-bottom: 1px solid var(--line);
+  padding:       0.4rem 0.8rem 0.4rem 0;
+  text-align:    left;
+}
+
+blockquote {
+  color:       var(--muted);
+  font-style:  italic;
+  margin:      1.5em 0;
+  padding:     0 1.5em;
+}
+
+
+// ===== Header and menu =====
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+  font-family:   var(--ui-font);
+}
+
+.site-header-inner {
+  align-items:     baseline;
+  display:         flex;
+  flex-wrap:       wrap;
+  gap:             0.5rem 2.5rem;
+  justify-content: space-between;
+  margin:          0 auto;
+  max-width:       68rem;
+  padding:         1.5rem;
+}
+
+.site-name {
+  color:           var(--text);
+  font-size:       1.375rem;
+  font-weight:     700;
+  text-decoration: none;
+}
+
+.site-nav {
+  font-size: 1rem;
+
+  ul {
+    list-style: none;
+    margin:     0;
+    padding:    0;
+  }
+
+  > ul {
+    display:   flex;
+    flex-wrap: wrap;
+    gap:       0.25rem 1.5rem;
+  }
+
+  li {
+    position: relative;
+  }
+
+  a {
+    color:           var(--text);
+    display:         block;
+    padding:         0.25rem 0;
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--accent);
+  }
+
+  // Dropdowns; hidden on small screens, where the top-level links lead to the same content
+  li ul {
+    background: var(--background);
+    border:     1px solid var(--line);
+    display:    none;
+    padding:    0.5rem 1rem;
+    position:   absolute;
+    right:      0;
+    top:        100%;
+    width:      16rem;
+    z-index:    10;
+  }
+
+  li li ul {
+    border:   0;
+    display:  block;
+    padding:  0 0 0 1rem;
+    position: static;
+    width:    auto;
+  }
+}
+
+@media (min-width: 48em) {
+  .site-nav li:hover > ul,
+  .site-nav li:focus-within > ul {
+    display: block;
+  }
+}
+
+.alerts,
+.notices {
+  background:  var(--surface);
+  font-family: var(--ui-font);
+  font-size:   1rem;
+  padding:     0.75rem 1.5rem;
+  text-align:  center;
+}
+
+.alerts {
+  background: var(--alert);
+}
+
+
+// ===== Page layout =====
+
+.page {
+  margin:    0 auto;
+  max-width: 45rem;
+  padding:   3rem 1.5rem;
+}
+
+.content {
+  min-width:     0;
+  overflow-wrap: break-word;
+
+  > :first-child,
+  > :first-child > :first-child {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 60em) {
+  .page.with-sidebar {
+    display:               grid;
+    gap:                   5rem;
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    max-width:             68rem;
+  }
+}
+
+.sidebar {
+  font-family: var(--ui-font);
+  font-size:   1rem;
+  line-height: 1.45;
+
+  section {
+    margin-bottom: 2.5rem;
+  }
+
+  h2 {
+    font-size: 1rem;
+    margin:    0 0 0.75rem;
+  }
+
+  h2 a {
+    color:           var(--text);
+    text-decoration: none;
+  }
+
+  ul {
+    list-style: none;
+    margin:     0;
+    padding:    0;
+  }
+
+  li {
+    margin-bottom: 0.6rem;
+  }
+}
+
+.sidebar-search form {
+  display: flex;
+
+  input[type='text'] {
+    flex:      1;
+    margin:    0;
+    min-width: 0;
+  }
+}
+
+.tag-list {
+  display:   flex;
+  flex-wrap: wrap;
+  gap:       0 1rem;
+}
+
+
+// ===== Posts =====
+
+.post {
+  margin-bottom: 4rem;
+
+  > footer {
+    border-top:  1px solid var(--line);
+    display:     flow-root;
+    font-family: var(--ui-font);
+    font-size:   1rem;
+    margin-top:  1.5rem;
+    padding-top: 0.75rem;
+  }
+}
+
+.post-header {
+  margin-bottom: 1.5rem;
+}
+
+.post-date,
+.post-author {
+  color:       var(--muted);
+  font-family: var(--ui-font);
+  font-size:   1rem;
+  margin:      0;
+}
+
+.post-title {
+  font-size: 2rem;
+  margin:    0.25rem 0 0.5rem;
+
+  a {
+    color:           var(--text);
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--accent);
+  }
+}
+
+h1.post-title {
+  font-size: 2.5rem;
+}
+
+.intro {
+  border-bottom:  1px solid var(--line);
+  font-size:      1.3125rem;
+  margin-bottom:  3rem;
+  padding-bottom: 1.5rem;
+}
+
+.next-link,
+.prev-link {
+  display:     block;
+  font-family: var(--ui-font);
+  font-size:   1rem;
+}
+
+.prev-link {
+  text-align: right;
+}
+
+
+// ===== Comments =====
+
+.comment {
+  border-top: 1px solid var(--line);
+  display:    flow-root;
+  font-size:  1.0625rem;
+  padding:    1.25rem 0;
+
+  h2 {
+    font-size: 1.125rem;
+    margin:    0;
+  }
+
+  header,
+  footer {
+    font-family: var(--ui-font);
+    font-size:   1rem;
+  }
+}
+
+.byline {
+  color:       var(--muted);
+  font-size:   1rem;
+  font-weight: 400;
+  margin:      0;
+}
+
+@media (max-width: 40em) {
+  // Overrides the inline indent on nested replies, which gets very deep on narrow screens
+  .comment[style] {
+    margin-left: 0 !important;
+  }
+}
+
+
+// ===== Forms =====
+
+form {
+  font-family: var(--ui-font);
+  font-size:   1rem;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input[type='text'],
+input[type='email'],
+input[type='password'],
+input[type='search'],
+input[type='url'],
+select,
+textarea {
+  background:    var(--background);
+  border:        1px solid var(--muted);
+  border-radius: 3px;
+  color:         var(--text);
+  margin-bottom: 0.5rem;
+  max-width:     100%;
+  padding:       0.5rem 0.6rem;
+}
+
+textarea {
+  min-height: 9rem;
+  width:      100%;
+}
+
+.field {
+  margin-bottom: 0.75rem;
+}
+
+.button {
+  background:    var(--accent);
+  border:        0;
+  border-radius: 3px;
+  color:         var(--on-accent);
+  cursor:        pointer;
+  padding:       0.5rem 1rem;
+}
+
+.button_to {
+  display: inline;
+}
+
+.link-button {
+  background:      none;
+  border:          0;
+  color:           var(--accent);
+  cursor:          pointer;
+  padding:         0;
+  text-decoration: underline;
+}
+
+
+// ===== Footer =====
+
+.site-footer {
+  border-top:  1px solid var(--line);
+  color:       var(--muted);
+  font-family: var(--ui-font);
+  font-size:   1rem;
+  padding:     2rem 1.5rem 4rem; // leaves room for the fixed admin toolbar
+  text-align:  center;
+}
+
+.account-links {
+  display:         flex;
+  flex-wrap:       wrap;
+  gap:             0.25rem 1.5rem;
+  justify-content: center;
+  list-style:      none;
+  margin:          0;
+  padding:         0;
+}
+
+
+// ===== Classes used by the default CMS templates =====
+
+.tagsize1 { font-size: 1em; }
+.tagsize2 { font-size: 1.2em; }
+.tagsize3 { font-size: 1.4em; }
+.tagsize4 { font-size: 1.6em; }
+
+.user-icon {
+  max-width: 200px;
+}
+
+.user-profile-pic {
+  float:     right;
+  max-width: 50%;
+}
+
+.user-profile-content {
+  display: none;
+}
+
+.no-border {
+  background: none;
+  border:     0;
+}
+
+.right       { text-align: right; }
+.smaller     { font-size: smaller; }
+.float-right { float: right; }
+.clear-both  { clear: both; }
+
+.a11y-hidden {
+  border:   0;
+  clip:     rect(0 0 0 0);
+  height:   1px;
+  margin:   -1px;
+  overflow: hidden;
+  padding:  0;
+  position: absolute;
+  width:    1px;
+}

@@ -1,0 +1,28 @@
+<% if plugin_loaded? :ShinySearch %>
+<section class="sidebar-search">
+  <%= render partial: 'shiny_search/search/form', locals: { name: 'sidebar_search' } %>
+</section>
+<% end %>
+
+<section>
+  <h2><%= link_to t( 'shiny_blog.blog.sidebar.recent_posts' ), shiny_blog.view_blog_path %></h2>
+  <ul>
+    <% recent_blog_posts( 5 ).each do |recent_post| %>
+    <li><%= link_to recent_post.title, recent_post.path %></li>
+    <% end %>
+  </ul>
+</section>
+
+<% if feature_enabled? :tags %>
+<% popular_tags = ActsAsTaggableOn::Tag.most_used( 10 ) %>
+<% if popular_tags.present? %>
+<section>
+  <h2><%= link_to t( 'shinycms.tags.title' ), shinycms.tags_path %></h2>
+  <ul class="tag-list">
+    <% popular_tags.each do |tag| %>
+    <li><%= link_to tag.name, shinycms.tag_path( tag.name ) %></li>
+    <% end %>
+  </ul>
+</section>
+<% end %>
+<% end %>
