@@ -16,6 +16,8 @@
 
     <%= stylesheet_link_tag 'shinycms/admin_area', media: 'all', 'data-turbolinks-track': 'reload' %>
 
+    <%= stylesheet_link_tag @theme_stylesheet if @theme_stylesheet %>
+
     <%= favicon_link_tag asset_path( 'shinycms/favicon.ico' ) %>
 
     <%= component 'admin/head/title', page_title: @page_title.titlecase %>

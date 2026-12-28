@@ -28,6 +28,12 @@ There are sample templates for both of these features in the included Halcyonic 
 
 You should put theme-specific CSS into `themes/{theme_name}/stylesheets` and images into `themes/{theme_name}/images` - so for our example 'my_site_name' theme, these would be `themes/my_site_name/stylesheets` and `themes/my_site_name/images`.
 
+#### Admin area stylesheet
+
+Theme templates and styles only apply to the main site by default. If you want to restyle the admin area as well, add a stylesheet at `themes/{theme_name}/stylesheets/{theme_name}/admin.scss` (or `admin.css`). It will be loaded after the default admin styles, so it only needs to contain your overrides. The admin area uses the site-wide theme setting; user-level theme settings do not affect it.
+
+You will need to restart the server after adding this file. There is an example in the included Journal theme.
+
 #### JavaScript
 
 Currently, if your theme needs some JavaScript then you should put the files in `themes/javascript/my_site_name`. Eventually the plan is that theme JavaScript will go in `/themes/my_site_name/javascript`, but for now this is how it works.

@@ -46,6 +46,19 @@ RSpec.describe ShinyCMS::Admin::RootController, type: :request do
       expect( response.body ).to include 'This site does not have any content'
     end
 
+    it "loads the theme's admin stylesheet, if it has one" do
+      # Any stylesheet that the default admin area doesn't load will do here
+      theme = instance_double ShinyCMS::Theme, admin_stylesheet: 'shinycms/main_site'
+      allow( ShinyCMS::Theme ).to receive( :get ).and_return( theme )
+
+      sign_in create( :feature_flags_admin )
+
+      get shinycms.feature_flags_path
+
+      expect( response      ).to have_http_status :ok
+      expect( response.body ).to have_css 'link[href*="shinycms/main_site"]', visible: :hidden
+    end
+
     it 'redirects a page admin to the admin pages+sections list' do
       admin = create :page_admin
       sign_in admin

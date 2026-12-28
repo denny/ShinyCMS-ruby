@@ -35,6 +35,13 @@ module ShinyCMS
       Rails.root.join view_path, more_path
     end
 
+    # Logical path of the theme's admin area stylesheet, if it has one
+    def admin_stylesheet
+      return if blank?
+
+      "#{name}/admin" if Theme.admin_stylesheet_exists?( name )
+    end
+
     # Class methods
 
     def self.view_path( theme_name )
@@ -45,6 +52,10 @@ module ShinyCMS
       return false if theme_name.blank?
 
       Rails.root.join( "themes/#{theme_name}" ).directory?
+    end
+
+    def self.admin_stylesheet_exists?( theme_name )
+      Rails.root.glob( "themes/#{theme_name}/stylesheets/#{theme_name}/admin.{css,scss}" ).any?
     end
 
     def self.template_dir( more_path = '' )

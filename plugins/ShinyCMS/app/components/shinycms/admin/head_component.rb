@@ -14,6 +14,8 @@ module ShinyCMS
         @page_title = page_title
 
         @load_trix = with_html_editor
+
+        @theme_stylesheet = ShinyCMS::Theme.get&.admin_stylesheet
       end
     end
   end

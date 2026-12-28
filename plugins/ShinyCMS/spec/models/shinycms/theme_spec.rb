@@ -71,4 +71,26 @@ RSpec.describe ShinyCMS::Theme, type: :model do
       expect( described_class.get( user ).name ).to eq 'test1'
     end
   end
+
+  describe '#admin_stylesheet' do
+    it 'returns nil if the theme does not have an admin stylesheet' do
+      expect( described_class.get.admin_stylesheet ).to be_nil
+    end
+
+    it 'returns nil if the theme does not exist' do
+      expect( described_class.new( 'test3' ).admin_stylesheet ).to be_nil
+    end
+
+    %w[ css scss ].each do |extension|
+      it "returns the logical path of the stylesheet if the theme has an admin.#{extension} file" do
+        stylesheets_dir = 'themes/test2/stylesheets/test2'
+        FileUtils.mkdir_p stylesheets_dir
+        FileUtils.touch "#{stylesheets_dir}/admin.#{extension}"
+
+        expect( described_class.new( 'test2' ).admin_stylesheet ).to eq 'test2/admin'
+      ensure
+        FileUtils.rmtree 'themes/test2/stylesheets'
+      end
+    end
+  end
 end

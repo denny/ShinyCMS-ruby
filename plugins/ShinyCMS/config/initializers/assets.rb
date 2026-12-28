@@ -39,6 +39,14 @@ class ShinyCMS::ThemeAssetsSetup
 
     Rails.application.config.assets.paths << stylesheets_dir
     Rails.application.config.assets.precompile += %W[ #{theme_name}.css ]
+
+    add_theme_admin_styles_to_precompile_list( theme_name, stylesheets_dir )
+  end
+
+  def add_theme_admin_styles_to_precompile_list( theme_name, stylesheets_dir )
+    return if stylesheets_dir.glob( "#{theme_name}/admin.{css,scss}" ).empty?
+
+    Rails.application.config.assets.precompile += %W[ #{theme_name}/admin.css ]
   end
 end
 
